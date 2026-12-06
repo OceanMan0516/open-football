@@ -32,7 +32,7 @@ jobs:
 
       - name: Compile original match engine
         run: |
-          cargo build --release --locked \
+          cargo build --release \
             --manifest-path .dev/match/Cargo.toml
 
       - name: Run football matches
