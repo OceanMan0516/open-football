@@ -36,6 +36,10 @@
     "same_engine": true,
     "no_fixture_specific_tuning": true,
     "no_paid_compute": true,
-    "no_main_site_access": true
-  }
+    "no_main_site_access": true,
+    "no_match_stub": true,
+    "no_global_equal_tertiles": true,
+    "require_world_class_elite": true
+  },
+  "initial_smoke_runs_per_cell": 1
 }
