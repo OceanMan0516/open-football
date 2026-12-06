@@ -1,0 +1,48 @@
+name: Open Football Engine Baseline
+
+on:
+  push:
+    branches:
+      - experiment/engine-baseline-20261206
+    paths:
+      - '.github/workflows/engine-baseline.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  engine-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      OPEN_FOOTBALL_SKIP_MATCH_VIEWER: "1"
+      CARGO_TERM_COLOR: always
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Rust environment
+        run: |
+          rustup update stable
+          rustup default stable
+          rustc --version
+          cargo --version
+
+      - name: Compile original match engine
+        run: |
+          cargo build --release --locked \
+            --manifest-path .dev/match/Cargo.toml
+
+      - name: Run football matches
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pair in "6 6" "10 10" "14 14" "18 18" "14 12" "16 10" "18 6" "6 18"; do
+            read -r home away <<< "$pair"
+            echo "=== LEVEL $home vs $away ==="
+            cargo run --release --locked \
+              --manifest-path .dev/match/Cargo.toml \
+              -- stats 10 "$home" "$away"
+          done
