@@ -1,0 +1,72 @@
+name: Open Football historical intake
+on:
+  push:
+    branches: [experiment/engine-baseline-20261206]
+    paths:
+      - '.github/workflows/historical-blind.yml'
+      - 'experiments/historical_*.py'
+      - 'experiments/test_historical_*.py'
+      - 'experiments/historical_inputs/**'
+      - 'experiments/HISTORICAL_BLIND.md'
+      - '.dev/match/examples/historical_native.rs'
+      - '.dev/match/examples/historical/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPEN_FOOTBALL_SKIP_MATCH_VIEWER: '1'
+  CARGO_PROFILE_RELEASE_LTO: 'false'
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/experiment/engine-baseline-20261206'
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test intake and scoring isolation
+        run: |
+          python3 -B experiments/test_match_input.py
+          python3 -B -m unittest discover -s experiments -p 'test_historical_*.py'
+      - name: Audit pre-match coverage (no result files)
+        run: |
+          rm -rf experiments/match_input_results
+          mkdir -p historical_audit
+          python3 -B experiments/historical_preflight.py --manifest experiments/historical_inputs/cohort_pilot.json --out historical_audit/intake.json
+          cp experiments/historical_inputs/cohort_pilot.json historical_audit/
+          python3 -B experiments/historical_uefa_audit.py --candidates experiments/historical_inputs/uefa_official_2024_audit_inputs.json > historical_audit/uefa-roster-coverage.json
+          python3 - <<'PY'
+          import json, os
+          r=json.load(open("historical_audit/intake.json"))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## Historical blind pilot gate\n\n")
+              f.write(f"{r['candidate_count']} candidates audited across {r['strata_with_candidates']}/10 strata, **{r['strict_ready']}** cleared, **{r['simulations_executed']}** historical simulations. This job is not a forecast or score.\n")
+          PY
+      - name: Run independent pre-cutoff team prior (not native)
+        run: |
+          source_url='https://raw.githubusercontent.com/openfootball/south-america/18fcfc41566d30928f6a683b9cdf3973e22c7974/brazil/2024_br1.txt'
+          curl --fail --silent --show-error --location --max-time 30 "$source_url" -o "$RUNNER_TEMP/brazil-2024.txt"
+          python3 -B experiments/historical_team_prior.py --prior-only "$RUNNER_TEMP/brazil-2024.txt" --out historical_audit/team-prior-unscored.json
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            .dev/match/target
+          key: native-${{ runner.os }}-${{ hashFiles('.dev/match/Cargo.lock', 'Cargo.lock', '.dev/match/Cargo.toml') }}-nolto16-v1
+          restore-keys: native-${{ runner.os }}-
+      - name: Compile isolated native intake; reject after-kickoff input
+        run: |
+          cargo +stable metadata --format-version 1 --manifest-path .dev/match/Cargo.toml > /dev/null
+          cargo +stable build --release --locked --manifest-path .dev/match/Cargo.toml --example historical_native
+          python3 -B experiments/historical_adapter_check.py .dev/match/target/release/examples/historical_native > historical_audit/adapter-negative-test.json
+      - name: Store coverage and frozen core receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-intake-gate
+          path: historical_audit/
+          if-no-files-found: error
+          retention-days: 30

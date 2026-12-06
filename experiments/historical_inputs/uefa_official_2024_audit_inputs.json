@@ -1,0 +1,214 @@
+{
+  "selection": "Men's 2024 final in each requested competition, chosen by competition/stage/date/fixture ID, independent of match result. Fields identify intake examples, not a representative accuracy dataset. No score or after-match event is included.",
+  "scope": "Official UEFA lineup document metadata should not be confused with verified publication timestamps; neutral_nominal is not crowd-balance evidence.",
+  "cases": [
+    {
+      "id": "uefa:2039970",
+      "competition": "UEFA Champions League",
+      "stage": "final",
+      "kickoff_utc": "2024-06-01T19:00:00Z",
+      "venue": "Wembley Stadium",
+      "venue_zone": "Europe/London",
+      "venue_treatment": "neutral_nominal",
+      "lineups_url": "https://www.uefa.com/newsfiles/UCL/2024/2039970_LU.pdf",
+      "kickoff_source_url": "https://www.uefa.com/news-media/news/028d-1ae109919f08-661e0d65ffdb-1000--referee-teams-for-2024-uefa-club-competition-finals-anno/",
+      "document_printed_clock": "2024-06-01 19:57:20CET",
+      "lineups_published_utc": null,
+      "ratings_snapshot_utc": null,
+      "home": {
+        "club_id": 907,
+        "display_name": "Borussia Dortmund",
+        "coach": "Edin Terzić",
+        "starters": [
+          "Gregor Kobel",
+          "Nico Schlotterbeck",
+          "Jadon Sancho",
+          "Niclas Füllkrug",
+          "Mats Hummels",
+          "Julian Brandt",
+          "Marcel Sabitzer",
+          "Ian Maatsen",
+          "Emre Can",
+          "Julian Ryerson",
+          "Karim Adeyemi"
+        ],
+        "bench_count": 12
+      },
+      "away": {
+        "club_id": 1736,
+        "display_name": "Real Madrid",
+        "coach": "Carlo Ancelotti",
+        "starters": [
+          "Thibaut Courtois",
+          "Dani Carvajal",
+          "Jude Bellingham",
+          "Nacho",
+          "Vinícius Júnior",
+          "Toni Kroos",
+          "Rodrygo",
+          "Eduardo Camavinga",
+          "Federico Valverde",
+          "Antonio Rüdiger",
+          "Ferland Mendy"
+        ],
+        "bench_count": 12
+      }
+    },
+    {
+      "id": "uefa:2039971",
+      "competition": "UEFA Europa League",
+      "stage": "final",
+      "kickoff_utc": "2024-05-22T19:00:00Z",
+      "venue": "Dublin Arena",
+      "venue_zone": "Europe/Dublin",
+      "venue_treatment": "neutral_nominal",
+      "lineups_url": "https://www.uefa.com/newsfiles/uefacup/2024/2039971_LU.pdf",
+      "kickoff_source_url": "https://www.uefa.com/news-media/news/028d-1ae109919f08-661e0d65ffdb-1000--referee-teams-for-2024-uefa-club-competition-finals-anno/",
+      "document_printed_clock": "2024-05-22 20:20:41CET",
+      "lineups_published_utc": null,
+      "ratings_snapshot_utc": null,
+      "home": {
+        "club_id": 1106,
+        "display_name": "Atalanta",
+        "coach": "Gian Piero Gasperini",
+        "starters": [
+          "Juan Musso",
+          "Isak Hien",
+          "Teun Koopmeiners",
+          "Ademola Lookman",
+          "Éderson",
+          "Charles De Ketelaere",
+          "Berat Djimsiti",
+          "Matteo Ruggeri",
+          "Sead Kolašinac",
+          "Davide Zappacosta",
+          "Gianluca Scamacca"
+        ],
+        "bench_count": 12
+      },
+      "away": {
+        "club_id": 901,
+        "display_name": "Bayer Leverkusen",
+        "coach": "Xabi Alonso",
+        "starters": [
+          "Matěj Kovář",
+          "Josip Stanišić",
+          "Piero Hincapie",
+          "Jonathan Tah",
+          "Florian Wirtz",
+          "Edmond Tapsoba",
+          "Alejandro Grimaldo",
+          "Amine Adli",
+          "Exequiel Palacios",
+          "Jeremie Frimpong",
+          "Granit Xhaka"
+        ],
+        "bench_count": 12
+      }
+    },
+    {
+      "id": "uefa:2039972",
+      "competition": "UEFA Europa Conference League",
+      "stage": "final",
+      "kickoff_utc": "2024-05-29T19:00:00Z",
+      "venue": "AEK Arena",
+      "venue_zone": "Europe/Athens",
+      "venue_treatment": "neutral_nominal",
+      "lineups_url": "https://www.uefa.com/newsfiles/uefaeuropaconferenceleague/2024/2039972_LU.pdf",
+      "kickoff_source_url": "https://www.uefa.com/news-media/news/028d-1ae109919f08-661e0d65ffdb-1000--referee-teams-for-2024-uefa-club-competition-finals-anno/",
+      "document_printed_clock": "2024-05-29 19:58:51CET",
+      "lineups_published_utc": null,
+      "ratings_snapshot_utc": null,
+      "home": {
+        "club_id": 981,
+        "display_name": "Olympiacos",
+        "coach": "José Luis Mendilibar",
+        "starters": [
+          "Kostas Tzolakis",
+          "Francisco Ortega",
+          "Chiquinho",
+          "Kostas Fortounis",
+          "Vicente Iborra",
+          "Ayoub El Kaabi",
+          "David Carmo",
+          "Rodinei",
+          "Santiago Hezze",
+          "Panagiotis Retsos",
+          "Daniel Podence"
+        ],
+        "bench_count": 12
+      },
+      "away": {
+        "club_id": 1129,
+        "display_name": "Fiorentina",
+        "coach": "Vincenzo Italiano",
+        "starters": [
+          "Pietro Terracciano",
+          "Dodô",
+          "Cristiano Biraghi",
+          "Nikola Milenković",
+          "Giacomo Bonaventura",
+          "Arthur",
+          "Nicolás González",
+          "Andrea Belotti",
+          "Lucas Martínez Quarta",
+          "Rolando Mandragora",
+          "Christian Kouamé"
+        ],
+        "bench_count": 12
+      }
+    },
+    {
+      "id": "uefa:2036211",
+      "competition": "UEFA EURO",
+      "stage": "final",
+      "kickoff_utc": "2024-07-14T19:00:00Z",
+      "venue": "Olympiastadion",
+      "venue_zone": "Europe/Berlin",
+      "venue_treatment": "neutral_nominal",
+      "lineups_url": "https://www.uefa.com/newsfiles/EURO/2024/2036211_LU.pdf",
+      "kickoff_source_url": "https://www.uefa.com/uefaeuro/history/news/028f-1b4e40528d6a-c4b849c39412-1000--euro-2024-semi-final-fixtures-confirmed/",
+      "document_printed_clock": "2024-07-14 19:53:42CET",
+      "lineups_published_utc": null,
+      "ratings_snapshot_utc": null,
+      "home": {
+        "club_id": null,
+        "display_name": "Spain",
+        "coach": "Luis de la Fuente",
+        "starters": [
+          "Unai Simón",
+          "Dani Carvajal",
+          "Robin Le Normand",
+          "Álvaro Morata",
+          "Fabián Ruiz",
+          "Dani Olmo",
+          "Aymeric Laporte",
+          "Rodri",
+          "Nico Williams",
+          "Lamine Yamal",
+          "Marc Cucurella"
+        ],
+        "bench_count": 13
+      },
+      "away": {
+        "club_id": null,
+        "display_name": "England",
+        "coach": "Gareth Southgate",
+        "starters": [
+          "Jordan Pickford",
+          "Kyle Walker",
+          "Luke Shaw",
+          "Declan Rice",
+          "John Stones",
+          "Marc Guéhi",
+          "Bukayo Saka",
+          "Harry Kane",
+          "Jude Bellingham",
+          "Phil Foden",
+          "Kobbie Mainoo"
+        ],
+        "bench_count": 15
+      }
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "schema": "open-football-historical-cohort/v1",
+  "scope": "pilot",
+  "selection_policy": "historical-v1",
+  "candidates": [
+    {
+      "fixture_id": "uefa:2039970",
+      "stratum": "champions_league",
+      "input": null,
+      "evidence": [
+        {
+          "url": "https://www.uefa.com/newsfiles/UCL/2024/2039970_LU.pdf",
+          "note": "2024 men's final; official pre-kickoff-labelled tactical sheet, 22 starters and benches; historical publication clock independently unverified."
+        }
+      ],
+      "source_gaps": [
+        "No timestamp-qualified individual ratings or frozen native roster archive for this fixture.",
+        "Official sheet is not independent evidence of when the public could access it."
+      ]
+    },
+    {
+      "fixture_id": "uefa:2039971",
+      "stratum": "europa_league",
+      "input": null,
+      "evidence": [
+        {
+          "url": "https://www.uefa.com/newsfiles/uefacup/2024/2039971_LU.pdf",
+          "note": "2024 men's final; official tactical sheet with 22 starters and benches."
+        }
+      ],
+      "source_gaps": [
+        "No timestamp-qualified individual ratings or frozen native roster archive for this fixture.",
+        "Official sheet is not independent evidence of when the public could access it."
+      ]
+    },
+    {
+      "fixture_id": "uefa:2039972",
+      "stratum": "conference_league",
+      "input": null,
+      "evidence": [
+        {
+          "url": "https://www.uefa.com/newsfiles/uefaeuropaconferenceleague/2024/2039972_LU.pdf",
+          "note": "2024 men's final; official tactical sheet with 22 starters and benches."
+        }
+      ],
+      "source_gaps": [
+        "No timestamp-qualified individual ratings or frozen native roster archive for this fixture.",
+        "Official sheet is not independent evidence of when the public could access it."
+      ]
+    },
+    {
+      "fixture_id": "uefa:2036211",
+      "stratum": "senior_national_competition",
+      "input": null,
+      "evidence": [
+        {
+          "url": "https://www.uefa.com/newsfiles/EURO/2024/2036211_LU.pdf",
+          "note": "2024 men's European Championship final; official tactical sheet, named starters, benches and coaches."
+        }
+      ],
+      "source_gaps": [
+        "No timestamp-qualified individual ratings for this fixture.",
+        "Club-ID loader does not establish a historical national-team selection."
+      ]
+    },
+    {
+      "fixture_id": "laliga:2025-26:md10:real-madrid:barcelona",
+      "stratum": "big_five",
+      "input": "real_madrid_barcelona_20251026.json",
+      "evidence": [
+        {
+          "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-contra-el-barcelona-26-10-2025",
+          "note": "Existing intake fixture; official Spanish article names both sets of starters and substitutes; exact historic article time unverified."
+        }
+      ],
+      "source_gaps": [
+        "Current native database matches identities only and is not a pre-match ratings snapshot."
+      ]
+    },
+    {
+      "fixture_id": "jleague:2025:041101",
+      "stratum": "asia_pro",
+      "input": null,
+      "evidence": [
+        {
+          "url": "https://www.fctokyo.co.jp/en/match/schedule/info/20250411/",
+          "note": "Official club schedule; use scheduled 19:00 JST cutoff, not later documented start."
+        },
+        {
+          "url": "https://www.jleague.jp/match/j1/2025/041101/lineup/",
+          "note": "Official lineup-reference URL; not attested as a pre-kickoff snapshot and may be mixed with results."
+        }
+      ],
+      "source_gaps": [
+        "Official lineup not independently time-qualified.",
+        "No timestamp-qualified individual ratings; no official formation provenance."
+      ]
+    },
+    {
+      "fixture_id": "cbf:829003",
+      "stratum": "south_america_pro",
+      "input": null,
+      "evidence": [
+        {
+          "url": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/20001/20013/20013/palmeiras-x-corinthians/829003?view=alteracoes",
+          "note": "Official schedule-change record published April 2, fixture 18:30 BRT April 12."
+        }
+      ],
+      "source_gaps": [
+        "No independently time-qualified complete roster.",
+        "No timestamp-qualified individual ratings."
+      ]
+    },
+    {
+      "fixture_id": "spfl:2562979",
+      "stratum": "smaller_europe",
+      "input": null,
+      "evidence": [
+        {
+          "url": "https://www.motherwellfc.co.uk/2025/10/13/falkirk-kicking-off-a-busy-schedule/",
+          "note": "Official dated pre-match schedule evidence for Motherwell–Falkirk, 2025-10-18 14:00 UTC."
+        },
+        {
+          "url": "https://spfl.co.uk/match-day/2562979",
+          "note": "Official retrospective match centre link for identity only; not imported."
+        }
+      ],
+      "source_gaps": [
+        "No independently archived official starting XI/bench timestamp.",
+        "No time-qualified individual ratings."
+      ]
+    },
+    {
+      "fixture_id": "efl:g2450233",
+      "stratum": "second_tier",
+      "input": null,
+      "evidence": [
+        {
+          "url": "https://www.efl.com/news/2025/october/13/re/",
+          "note": "Official pre-match schedule for Coventry–Blackburn, 2025-10-18 14:00 UTC."
+        },
+        {
+          "url": "https://www.efl.com/match-centre/g2450233",
+          "note": "Official match centre identifier only; outcome not imported."
+        }
+      ],
+      "source_gaps": [
+        "Official pre-kickoff lineup/bench snapshot not established.",
+        "No time-qualified individual ratings."
+      ]
+    },
+    {
+      "fixture_id": "facup:2025:tamworth:tottenham",
+      "stratum": "domestic_cross_division_cup",
+      "input": null,
+      "evidence": [
+        {
+          "url": "https://www.tottenhamhotspur.com/news/983616/confirmed-line-ups-tamworth-vs-spurs",
+          "note": "Official club article confirms both XIs/benches; HTML datePublished 2025-01-12T11:30:00Z precedes kickoff 12:30Z."
+        }
+      ],
+      "source_gaps": [
+        "No time-qualified comparable attributes covering both professional-level and National League squads.",
+        "Native cross-division reproduction of the 90-minute portion not certified."
+      ]
+    }
+  ]
+}
