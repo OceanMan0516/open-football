@@ -1,0 +1,91 @@
+name: Open Football paired starting-XI audit
+on:
+  push:
+    branches: [experiment/engine-baseline-20261206]
+    paths: ['.github/workflows/paired-xi-audit.yml']
+permissions:
+  contents: read
+env:
+  OPEN_FOOTBALL_SKIP_MATCH_VIEWER: '1'
+  OPEN_FOOTBALL_EXPLORATORY_ONLY: '1'
+  CARGO_PROFILE_RELEASE_LTO: 'false'
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
+  OPEN_FOOTBALL_VERIFIED_DB_SHA256: 'a10a86ab7ed27a96c67c97f4518e0274cd612bfc12198224e3abd649e4f46099'
+jobs:
+  native-xi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            .dev/match/target
+          key: recent-nov02-${{ runner.os }}-${{ hashFiles('.dev/match/Cargo.lock', 'Cargo.lock', '.dev/match/Cargo.toml') }}-nolto16-v1
+      - name: Verify frozen core and pin archived ratings
+        run: |
+          test "$(git rev-parse HEAD:src/core)" = 50fb981f08c8ab54151ede5f957acfffa0e94461
+          mkdir -p paired_results
+          rm -rf experiments/match_input_results
+          curl --fail --silent --show-error --location --max-time 60 'https://raw.githubusercontent.com/ZOXEXIVO/open-football/533b49fd9fb4d08aa1a34fa25be2ebdb9d1c185c/src/database/src/data/database.db' -o src/database/src/data/database.db
+          echo "$OPEN_FOOTBALL_VERIFIED_DB_SHA256  src/database/src/data/database.db" | sha256sum -c
+          curl --fail --silent --show-error --location --max-time 45 'https://www.brentfordfc.com/en/news/first-team-confirmed-everton-v-brentford-callum-wilson-premier-league-team-news-23-11-2026' -o /tmp/paired-club-source.html
+      - name: Allow no bench in the ephemeral example adapter
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('.dev/match/examples/historical/lineups.rs')
+          s=p.read_text()
+          old='self.starters.len() != 11 || self.bench.is_empty() || self.bench.len() > 15'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,'self.starters.len() != 11 || !self.bench.is_empty()'))
+          PY
+          test -z "$(git status --porcelain -- src/core)"
+      - name: Compile unchanged core
+        run: |
+          cargo +stable metadata --format-version 1 --manifest-path .dev/match/Cargo.toml >/dev/null
+          cargo +stable build --release --locked --manifest-path .dev/match/Cargo.toml --example historical_native
+      - name: Run six native matches; identical 22 starters, no bench
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          from collections import Counter
+          import hashlib,json,os,subprocess
+          out=Path('paired_results')
+          binary='.dev/match/target/release/examples/historical_native'
+          src='https://www.brentfordfc.com/en/news/first-team-confirmed-everton-v-brentford-callum-wilson-premier-league-team-news-23-11-2026'
+          h=[28104130,28113414,37074900,53110135,2000023588,27128917,71110357,91143519,28112512,28030268,12091814]
+          a=[28054565,71104595,29226000,29055569,52101552,28106342,2000288697,28115831,2000184619,2000127926,91204520]
+          roles=['Goalkeeper','DefenderLeft','DefenderCenterLeft','DefenderCenterRight','DefenderRight','MidfielderCenterLeft','MidfielderCenter','MidfielderCenterRight','ForwardLeft','ForwardCenter','ForwardRight']
+          def side(cid, ids): return dict(club_id=cid, formation='T433', bench=[], starters=[dict(id=i,role=r) for i,r in zip(ids,roles)])
+          def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          line=dict(schema='open-football-native-lineups/v1',fixture_id='paired-bre-eve',date='2026-11-23',kickoff_utc='2026-11-23T20:00:00Z',lineups_published_utc=None,ratings_snapshot_utc='2026-11-02T20:44:06Z',source_url=src,source_sha256=sha(Path('/tmp/paired-club-source.html')),database_sha256=os.environ['OPEN_FOOTBALL_VERIFIED_DB_SHA256'],exploratory=True,home=side(617,h),away=side(650,a))
+          f=out/'lineups.json'; f.write_text(json.dumps(line,indent=2)+'\n')
+          def play(i):
+            seed=int.from_bytes(hashlib.sha256(f'paired-bre-eve-v1:{i}'.encode()).digest()[:8],'big')>>1
+            path=out/f'seed-{i}.json'
+            with (out/f'seed-{i}.log').open('w') as log:
+              subprocess.run([binary,'native-match','617','650',str(seed),'2026-11-23',str(path),'--lineups',str(f)],check=True,stdout=log,stderr=subprocess.STDOUT,timeout=160)
+            x=json.loads(path.read_text())
+            assert x['completed'] and x['match_time_ms']>=5400000 and x['seed']==seed
+            assert not x['home']['bench'] and not x['away']['bench']
+            assert [p['id'] for p in x['home']['starters']]==h and [p['id'] for p in x['away']['starters']]==a
+            gs=Counter(g['side'] for g in x['goals'])
+            assert x['score']==[gs['home'],gs['away']]
+            return x['score']
+          with ThreadPoolExecutor(max_workers=2) as e: scores=list(e.map(play,range(6)))
+          data={'schema':'paired-xi-open-football/v1','seed_scores':scores,'completed':len(scores),'fixture':'2026-11-23 Brentford v Everton','rules':'regulation only; exact XI and no bench; statistical model not used; approximate position slot roles from official formation order','answers_read':False,'run_id':os.environ['GITHUB_RUN_ID'],'commit':os.environ['GITHUB_SHA']}
+          (out/'summary.json').write_text(json.dumps(data,indent=2)+'\n')
+          print(data)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-native-xi-${{ github.run_id }}
+          path: paired_results/
+          if-no-files-found: error
+          retention-days: 30
