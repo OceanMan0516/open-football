@@ -1,37 +1,96 @@
 {
-  "status": "protocol_only",
-  "matrix": [
-    [
-      "strong",
-      "strong"
+  "schema_version": 2,
+  "simulation_date": "2026-08-01",
+  "matrix": {
+    "strong-strong": [
+      [
+        "real-madrid",
+        "barcelona"
+      ],
+      [
+        "bayern-munich",
+        "paris-saint-germain"
+      ],
+      [
+        "arsenal",
+        "manchester-city"
+      ]
     ],
-    [
-      "strong",
-      "middle"
+    "strong-middle": [
+      [
+        "bayern-munich",
+        "werder-bremen"
+      ],
+      [
+        "real-madrid",
+        "celta-vigo"
+      ],
+      [
+        "paris-saint-germain",
+        "toulouse"
+      ]
     ],
-    [
-      "strong",
-      "weak"
+    "strong-weak": [
+      [
+        "barcelona",
+        "gabala"
+      ],
+      [
+        "arsenal",
+        "first-vienna"
+      ],
+      [
+        "paris-saint-germain",
+        "pogradeci"
+      ]
     ],
-    [
-      "middle",
-      "middle"
+    "middle-middle": [
+      [
+        "torino",
+        "lecce"
+      ],
+      [
+        "werder-bremen",
+        "mainz"
+      ],
+      [
+        "brentford",
+        "everton"
+      ]
     ],
-    [
-      "middle",
-      "weak"
+    "middle-weak": [
+      [
+        "werder-bremen",
+        "first-vienna"
+      ],
+      [
+        "torino",
+        "lierse"
+      ],
+      [
+        "toulouse",
+        "amiens"
+      ]
     ],
-    [
-      "weak",
-      "weak"
+    "weak-weak": [
+      [
+        "first-vienna",
+        "admira"
+      ],
+      [
+        "gabala",
+        "shamakhi"
+      ],
+      [
+        "pogradeci",
+        "iliria-fushe-kruje"
+      ]
     ]
-  ],
+  },
   "pairs_per_cell": 3,
   "runs_per_pair": 20,
-  "home_away_balanced": true,
-  "require_verified_player_attributes": true,
-  "elo_usage": "stratification only",
-  "fixtures": [],
+  "initial_smoke_runs_per_cell": 1,
+  "ordinal_policy": "Fixed before execution. Use native snapshot and role-fit XI CA, bench depth, club reputation and league level jointly; no external date-verified ratings in this baseline.",
   "constraints": {
     "same_engine": true,
     "no_fixture_specific_tuning": true,
@@ -40,6 +99,5 @@
     "no_match_stub": true,
     "no_global_equal_tertiles": true,
     "require_world_class_elite": true
-  },
-  "initial_smoke_runs_per_cell": 1
+  }
 }

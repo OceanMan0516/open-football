@@ -2,47 +2,152 @@ name: Open Football Engine Baseline
 
 on:
   push:
-    branches:
-      - experiment/engine-baseline-20261206
+    branches: [experiment/engine-baseline-20261206]
     paths:
       - '.github/workflows/engine-baseline.yml'
+      - '.dev/match/**'
+      - 'src/core/**'
+      - 'src/database/**'
+      - 'src/shared/**'
+      - 'experiments/native_*.py'
+      - 'experiments/real_team_matrix_20261206.json'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-jobs:
-  engine-test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
+concurrency:
+  group: open-football-native-baseline
+  cancel-in-progress: false
 
-    env:
-      OPEN_FOOTBALL_SKIP_MATCH_VIEWER: "1"
-      CARGO_TERM_COLOR: always
+env:
+  OPEN_FOOTBALL_SKIP_MATCH_VIEWER: "1"
+  CARGO_TERM_COLOR: always
+  CARGO_PROFILE_RELEASE_LTO: "false"
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+
+jobs:
+  native-smoke:
+    if: github.ref == 'refs/heads/experiment/engine-baseline-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      pairs: ${{ steps.plan.outputs.pairs }}
 
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
-
-      - name: Rust environment
+      - uses: actions/checkout@v4
+      - name: Rust and runner receipt
         run: |
-          rustup update stable
-          rustup default stable
-          rustc --version
-          cargo --version
-
-      - name: Compile original match engine
+          rustc +stable --version
+          cargo +stable --version
+          nproc
+          free -m
+          df -h .
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            .dev/match/target
+          key: native-${{ runner.os }}-${{ hashFiles('.dev/match/Cargo.lock', 'Cargo.lock', '.dev/match/Cargo.toml') }}-nolto16-v1
+          restore-keys: native-${{ runner.os }}-
+      - name: Freeze native fixtures
+        id: plan
         run: |
-          cargo build --release \
-            --manifest-path .dev/match/Cargo.toml
-
-      - name: Run football matches
-        shell: bash
+          python3 experiments/native_team_matrix.py generate --output artifacts/manifest.json
+          python3 experiments/native_actions_runner.py plan artifacts/manifest.json >> "$GITHUB_OUTPUT"
+      - name: Build the original headless engine once
+        run: cargo +stable build --release --locked --manifest-path .dev/match/Cargo.toml --bin native_match
+      - name: Verify six full native-roster matches
         run: |
-          set -euo pipefail
-          for pair in "6 6" "10 10" "14 14" "18 18" "14 12" "16 10" "18 6" "6 18"; do
-            read -r home away <<< "$pair"
-            echo "=== LEVEL $home vs $away ==="
-            cargo run --release --locked \
-              --manifest-path .dev/match/Cargo.toml \
-              -- stats 10 "$home" "$away"
-          done
+          python3 experiments/native_actions_runner.py run \
+            --phase smoke --manifest artifacts/manifest.json \
+            --bin .dev/match/target/release/native_match --out receipts
+      - name: Save smoke receipts and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-smoke-${{ github.run_attempt }}
+          path: |
+            artifacts/manifest.json
+            receipts/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Stage portable gated inputs
+        run: |
+          mkdir -p gated
+          cp .dev/match/target/release/native_match artifacts/manifest.json gated/
+      - name: Publish validated binary and manifest to batch jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-gated-engine
+          path: gated/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  native-batch:
+    needs: native-smoke
+    if: needs.native-smoke.result == 'success'
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        pair: ${{ fromJSON(needs.native-smoke.outputs.pairs || '["not-planned"]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PAIR: ${{ matrix.pair }}
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-gated-engine
+          path: gated
+      - name: Run 20 seeds (10 home, 10 away) on gated binary
+        run: |
+          chmod +x gated/native_match
+          python3 experiments/native_actions_runner.py run \
+            --phase batch --pair "$PAIR" --manifest gated/manifest.json \
+            --bin gated/native_match --out receipts
+      - name: Save independent results and failure logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-batch-${{ matrix.pair }}-${{ github.run_attempt }}
+          path: receipts/
+          if-no-files-found: warn
+          retention-days: 30
+
+  native-summary:
+    if: always() && github.ref == 'refs/heads/experiment/engine-baseline-20261206'
+    needs: [native-smoke, native-batch]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: 'native-smoke-*'
+          path: collected
+      - uses: actions/download-artifact@v4
+        if: needs.native-batch.result != 'skipped'
+        continue-on-error: true
+        with:
+          pattern: 'native-batch-*'
+          path: collected
+      - name: Count only validated full match receipts
+        run: |
+          python3 experiments/native_actions_runner.py summary collected | tee summary.md
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+          python3 experiments/native_match_analysis.py collected > native-analysis.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-summary-${{ github.run_attempt }}
+          path: |
+            summary.md
+            native-analysis.json
+          retention-days: 30
