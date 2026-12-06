@@ -1,0 +1,20 @@
+name: Native database audit
+on:
+  push:
+    branches: [experiment/engine-baseline-20261206]
+    paths: ['experiments/audit_native_database.py', '.github/workflows/native-database-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/audit_native_database.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-database-audit
+          path: native_database_audit.json
+          retention-days: 7
