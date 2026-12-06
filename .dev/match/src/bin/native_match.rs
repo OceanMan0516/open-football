@@ -134,7 +134,7 @@ fn one(args: &[String], date: NaiveDate, world: &core::SimulatorData, indexed: &
         counted[scored_for] = counted[scored_for].checked_add(1).ok_or_else(|| fail("goal count overflow"))?;
         goals.push(json!({
             "time_ms": g.time, "player_id": g.player_id, "player_team_id": teams[owner],
-            "scoring_team_id": teams[scored_for], "side": ["home","away"][scored_for],
+            "scoring_team_id": teams[scored_for], "side": (if scored_for == 0 { "home" } else { "away" }),
             "own_goal": g.is_auto_goal, "origin": g.origin,
         }));
     }
