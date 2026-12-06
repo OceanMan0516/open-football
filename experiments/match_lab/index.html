@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b161a"><title>Open Football · 戰術回放</title><link rel="stylesheet" href="match.css"></head>
+<body><main>
+<header><p class="eyebrow">OPEN FOOTBALL / 獨立實驗</p><h1>戰術回放</h1><p class="muted">從 Rust 引擎輸出的原生影格看球。離線工具，不連主站。</p></header>
+<section class="load" aria-label="讀取回放">
+<button id="sample" type="button" disabled>載入範例</button><label class="file" for="file">匯入回放 JSON</label><input type="file" accept=".json,application/json" id="file"><p id="status" role="status">請匯入原生回放檔。檔案只在此裝置讀取，不會上傳。</p>
+</section>
+<section id="replay" hidden>
+<div class="score"><div><span class="dot home"></span><strong id="home"></strong></div><b id="score"></b><div><span class="dot away"></span><strong id="away"></strong></div></div>
+<div class="pitch"><canvas id="field" width="960" height="590" aria-label="球場上的原生球員與球位置"></canvas></div>
+<div class="ctrl">
+ <p><output id="clock"></output><span id="progress" class="muted"></span></p>
+ <input id="seek" type="range" min="0" value="0" step="1" aria-label="回放影格">
+ <div class="buttons"><button id="play" type="button">播放</button><button id="prev" type="button">上一格</button><button id="next" type="button">下一格</button>
+ <label>倍率 <select id="rate"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option><option value="16">16× 快轉</option></select></label></div>
+ <p id="ballInfo" class="small"></p><label>球員狀態 <select id="player"></select></label><p id="playerInfo" class="small"></p><p id="passInfo" class="small"></p><p class="muted small">只顯示已記錄影格，不補造球路。圓點編號是回放名單順序，不是球衣號碼。上方比分只有原生事件提供時才會更新。</p>
+</div>
+<div class="cards">
+ <section><h2>進球事件</h2><ul id="events"></ul></section>
+ <section><h2>引擎統計</h2><dl id="stats"></dl></section>
+ <section><h2>先發與替補</h2><div id="rosters" class="lists"></div></section>
+ <section><h2>資料來源</h2><dl id="source"></dl><p class="muted small">這裡顯示的是 Open Football 模擬，不是實賽影片。沒有原生紀錄的球速、行動機率或戰術解釋不顯示。</p></section>
+</div>
+</section></main><script src="sample.js"></script><script src="match.js"></script></body></html>

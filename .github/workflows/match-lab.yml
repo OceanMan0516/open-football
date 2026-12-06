@@ -1,0 +1,85 @@
+name: Open Football Match Lab
+
+on:
+  push:
+    branches: [experiment/engine-baseline-20261206]
+    paths:
+      - '.github/workflows/match-lab.yml'
+      - '.dev/match/src/bin/native_match.rs'
+      - '.dev/match/src/bin/native_match/**'
+      - 'src/core/src/match/result.rs'
+      - '.dev/match/Cargo.toml'
+      - '.dev/match/Cargo.lock'
+      - 'experiments/match_lab/**'
+      - 'experiments/match_input.py'
+      - 'experiments/test_match_input.py'
+      - 'experiments/match_input_examples/**'
+      - 'experiments/matchlab_ci.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: open-football-match-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OPEN_FOOTBALL_SKIP_MATCH_VIEWER: "1"
+  CARGO_TERM_COLOR: always
+  CARGO_PROFILE_RELEASE_LTO: "false"
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+  NATIVE_DB_SHA256: "4e502a69722aa0e41197697683a3256e23493597d2f86a2528ed719bbee4eea1"
+
+jobs:
+  match-lab:
+    if: github.ref == 'refs/heads/experiment/engine-baseline-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Test kickoff-only inputs and archive validation
+        run: |
+          python3 -B experiments/test_match_input.py
+          python3 -B experiments/matchlab_ci.py inputs --out results
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            .dev/match/target
+          key: native-${{ runner.os }}-${{ hashFiles('.dev/match/Cargo.lock', 'Cargo.lock', '.dev/match/Cargo.toml') }}-nolto16-v1
+          restore-keys: native-${{ runner.os }}-
+
+      - name: Pin database bytes and build the headless engine
+        run: |
+          echo "$NATIVE_DB_SHA256  src/database/src/data/database.db" | sha256sum -c -
+          rustc +stable --version
+          cargo +stable metadata --format-version 1 --manifest-path .dev/match/Cargo.toml >/dev/null
+          cp .dev/match/Cargo.lock results/resolved-Cargo.lock
+          cargo +stable build --release --locked --manifest-path .dev/match/Cargo.toml --bin native_match
+
+      - name: Generate and validate native full-time replay samples
+        run: |
+          python3 -B experiments/native_team_matrix.py generate --output results/native-manifest.json
+          python3 -B experiments/matchlab_ci.py render \
+            --bin .dev/match/target/release/native_match \
+            --manifest results/native-manifest.json --out results
+
+      - name: Verify browser and pack offline viewer
+        run: |
+          python3 -B experiments/matchlab_ci.py browser --out results
+
+      - name: Preserve samples and validation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-football-match-lab-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30

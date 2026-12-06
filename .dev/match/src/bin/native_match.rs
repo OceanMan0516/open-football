@@ -1,3 +1,6 @@
+#[path = "native_match/replay.rs"]
+mod replay;
+
 use core::context::NaiveDate;
 use core::r#match::squad::SelectionContext;
 use core::r#match::{FootballEngine, MatchEngineConfig, MatchPlayer, MatchResultRaw, MatchSquad, MatchStatisticType};
@@ -106,8 +109,14 @@ fn one(args: &[String], date: NaiveDate, world: &core::SimulatorData, indexed: &
         return Err(fail("duplicate team or ambiguous native player membership").into());
     }
     let teams = [home.team_id, away.team_id];
+    let replay_path = args.get(6).map(Path::new);
+    if replay_path.is_some() {
+        replay::NativeReplay::enable();
+    }
     let started = Instant::now();
-    let raw = FootballEngine::<840,545>::play_with_config(home, away, MatchEngineConfig { today: date, ..MatchEngineConfig::seeded(seed) });
+    let raw = FootballEngine::<840,545>::play_with_config(home, away, MatchEngineConfig {
+        today: date, match_recordings: replay_path.is_some(), ..MatchEngineConfig::seeded(seed)
+    });
     let elapsed_s = started.elapsed().as_secs_f64();
     if raw.match_time_ms < 90 * 60 * 1000 || raw.tally.ball_in_play_ms == 0 {
         return Err(fail(format!("native engine did not produce a complete timed match: {} ms", raw.match_time_ms)).into());
@@ -154,6 +163,9 @@ fn one(args: &[String], date: NaiveDate, world: &core::SimulatorData, indexed: &
         "home_final_formation": raw.final_home_tactic, "away_final_formation": raw.final_away_tactic,
         "standard_of_football": raw.standard_of_football,
     });
+    if let Some(path) = replay_path {
+        replay::NativeReplay::write(path, &raw, &receipt)?;
+    }
     serde_json::to_writer_pretty(std::io::BufWriter::new(std::fs::File::create(&tmp)?), &receipt)?;
     std::fs::rename(tmp, out)?;
     println!("native match {home_club}–{away_club}: {}–{}, {} ms ({elapsed_s:.2}s)", totals[0], totals[1], raw.match_time_ms);
@@ -161,8 +173,11 @@ fn one(args: &[String], date: NaiveDate, world: &core::SimulatorData, indexed: &
 }
 
 fn run(args: &[String]) -> Result<()> {
-    if args.len() != 5 {
-        return Err(fail("usage: dev_match native-match HOME_CLUB_ID AWAY_CLUB_ID SEED YYYY-MM-DD OUTPUT_JSON").into());
+    if args.len() != 5 && (args.len() != 7 || args[5] != "--replay") {
+        return Err(fail("usage: native_match native-match HOME_CLUB_ID AWAY_CLUB_ID SEED YYYY-MM-DD RECEIPT_JSON [--replay REPLAY_JSON]").into());
+    }
+    if args.get(6).is_some_and(|path| path == &args[4]) {
+        return Err(fail("replay and receipt paths must be different").into());
     }
     let date = NaiveDate::parse_from_str(&args[3], "%Y-%m-%d")?;
     WorldStart::pin_generation_date(date).map_err(fail)?;

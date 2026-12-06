@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "fixture_id": "laliga:2025-26:md10:real-madrid:barcelona",
+  "kickoff_at": "2025-10-26T15:15:00Z",
+  "cutoff_at": "2025-10-26T15:14:59Z",
+  "competition": "LaLiga 2025–26, matchday 10",
+  "venue": "Estadio Santiago Bernabéu",
+  "metadata_source": "barca-clock",
+  "sources": [
+    {
+      "id": "barca-clock",
+      "kind": "official_prematch",
+      "url": "https://www.fcbarcelona.com/en/news/4387790/when-and-where-to-watch-real-madrid-v-fc-barcelona",
+      "available_at": null,
+      "published_date": "2025-10-23"
+    },
+    {
+      "id": "madrid-rosters",
+      "kind": "official_prematch",
+      "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-contra-el-barcelona-26-10-2025",
+      "available_at": null,
+      "published_date": "2025-10-26"
+    },
+    {
+      "id": "barca-coaches",
+      "kind": "official_prematch",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4387604/going-headtohead-for-the-first-time",
+      "available_at": null,
+      "published_date": "2025-10-24"
+    },
+    {
+      "id": "native-identity-only",
+      "kind": "native_archive",
+      "url": "https://github.com/OceanMan0516/open-football/blob/2d5584e/src/database/src/data/database.db",
+      "available_at": null,
+      "published_date": null
+    },
+    {
+      "id": "barca-touchline",
+      "kind": "official_prematch",
+      "url": "https://www.fcbarcelona.com/en/news/4389569/marcus-sorg-expecting-a-tough-game/amp",
+      "available_at": "2025-10-25T10:00:00Z",
+      "published_date": "2025-10-25"
+    }
+  ],
+  "native_database": {
+    "sha256": "4e502a69722aa0e41197697683a3256e23493597d2f86a2528ed719bbee4eea1",
+    "snapshot_source": "native-identity-only"
+  },
+  "home": {
+    "native_club_id": 1736,
+    "name": "Real Madrid",
+    "roster_source": "madrid-rosters",
+    "formation": null,
+    "coach": {
+      "value": "Xabi Alonso",
+      "source": "barca-coaches"
+    },
+    "instructions": null,
+    "starters": [
+      {
+        "shirt": 1,
+        "name": "Courtois",
+        "native_player_id": 18026122,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 8,
+        "name": "Valverde",
+        "native_player_id": 78074594,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 3,
+        "name": "Militão",
+        "native_player_id": 19273276,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 24,
+        "name": "Huijsen",
+        "native_player_id": 2000109240,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 18,
+        "name": "Á. Carreras",
+        "native_player_id": 2000032706,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 14,
+        "name": "Tchouaméni",
+        "native_player_id": 48042326,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 15,
+        "name": "Arda Güler",
+        "native_player_id": 2000077193,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 6,
+        "name": "Camavinga",
+        "native_player_id": 49056243,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 5,
+        "name": "Bellingham",
+        "native_player_id": 29232937,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 7,
+        "name": "Vini Jr.",
+        "native_player_id": 19302146,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 10,
+        "name": "Mbappé",
+        "native_player_id": 85139014,
+        "rated_ca": null,
+        "position": null
+      }
+    ],
+    "bench": [
+      {
+        "shirt": 13,
+        "name": "Lunin",
+        "native_player_id": 71099053,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 2,
+        "name": "Carvajal",
+        "native_player_id": 67139735,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 9,
+        "name": "Endrick",
+        "native_player_id": 2000220941,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 11,
+        "name": "Rodrygo",
+        "native_player_id": 19306929,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 12,
+        "name": "Trent",
+        "native_player_id": 28104124,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 16,
+        "name": "Gonzalo",
+        "native_player_id": null,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 17,
+        "name": "Asencio",
+        "native_player_id": 2000126407,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 19,
+        "name": "D. Ceballos",
+        "native_player_id": 67202350,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 20,
+        "name": "Fran García",
+        "native_player_id": 67245235,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 21,
+        "name": "Brahim",
+        "native_player_id": 28106999,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 23,
+        "name": "F. Mendy",
+        "native_player_id": 85133751,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 30,
+        "name": "Mastantuono",
+        "native_player_id": 2000183231,
+        "rated_ca": null,
+        "position": null
+      }
+    ]
+  },
+  "away": {
+    "native_club_id": 1708,
+    "name": "FC Barcelona",
+    "roster_source": "madrid-rosters",
+    "formation": null,
+    "coach": {
+      "value": "Marcus Sorg",
+      "source": "barca-touchline"
+    },
+    "instructions": null,
+    "starters": [
+      {
+        "shirt": 25,
+        "name": "Szczęsny",
+        "native_player_id": 28009478,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 5,
+        "name": "Cubarsí",
+        "native_player_id": 2000296497,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 24,
+        "name": "Eric García",
+        "native_player_id": 28116427,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 23,
+        "name": "Koundé",
+        "native_player_id": 48036304,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 3,
+        "name": "Balde",
+        "native_player_id": 67296654,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 21,
+        "name": "De Jong",
+        "native_player_id": 37047745,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 16,
+        "name": "Fermín",
+        "native_player_id": 2000141742,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 10,
+        "name": "Lamine Yamal",
+        "native_player_id": 2000256231,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 8,
+        "name": "Pedri",
+        "native_player_id": 67293495,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 14,
+        "name": "Rashford",
+        "native_player_id": 28100266,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 7,
+        "name": "Ferran",
+        "native_player_id": 89056845,
+        "rated_ca": null,
+        "position": null
+      }
+    ],
+    "bench": [
+      {
+        "shirt": 31,
+        "name": "Kochen",
+        "native_player_id": 2000228176,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 33,
+        "name": "Eder Aller",
+        "native_player_id": null,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 4,
+        "name": "R. Araujo",
+        "native_player_id": 78085068,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 17,
+        "name": "M. Casadó",
+        "native_player_id": 2000058198,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 18,
+        "name": "Gerard Martín",
+        "native_player_id": 2000101061,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 22,
+        "name": "Marc Bernal",
+        "native_player_id": 2000295603,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 26,
+        "name": "Jofre",
+        "native_player_id": 2000297306,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 27,
+        "name": "Dro",
+        "native_player_id": null,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 28,
+        "name": "Roony",
+        "native_player_id": 2000088490,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 29,
+        "name": "A. Fernández",
+        "native_player_id": null,
+        "rated_ca": null,
+        "position": null
+      },
+      {
+        "shirt": 42,
+        "name": "Xavi Espart",
+        "native_player_id": 2000298787,
+        "rated_ca": null,
+        "position": null
+      }
+    ]
+  }
+}
