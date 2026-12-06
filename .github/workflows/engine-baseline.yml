@@ -56,6 +56,11 @@ jobs:
         run: |
           python3 experiments/native_team_matrix.py generate --output artifacts/manifest.json
           python3 experiments/native_actions_runner.py plan artifacts/manifest.json >> "$GITHUB_OUTPUT"
+      - name: Resolve the isolated harness lock
+        run: |
+          cargo +stable metadata --format-version 1 --manifest-path .dev/match/Cargo.toml > /dev/null
+          cp .dev/match/Cargo.lock artifacts/resolved-Cargo.lock
+          sha256sum artifacts/resolved-Cargo.lock
       - name: Build the original headless engine once
         run: cargo +stable build --release --locked --manifest-path .dev/match/Cargo.toml --bin native_match
       - name: Verify six full native-roster matches
@@ -70,6 +75,7 @@ jobs:
           name: native-smoke-${{ github.run_attempt }}
           path: |
             artifacts/manifest.json
+            artifacts/resolved-Cargo.lock
             receipts/
           if-no-files-found: warn
           retention-days: 30
