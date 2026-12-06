@@ -102,6 +102,7 @@ def render(out, binary, manifest):
               "simulation_date": data["simulation_date"], "scope": "native simulation, not historical forecast",
               "samples": []}
     for tag, row, baseline_score in rows:
+        row = {**row, "simulation_date": data["simulation_date"]}
         receipt = out / (tag + ".receipt.json")
         replay = out / (tag + ".replay.json")
         control = out / (tag + ".control.json")
