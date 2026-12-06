@@ -16,11 +16,13 @@ pub(super) struct HistoricalLineups {
     fixture_id: String,
     date: String,
     kickoff_utc: String,
-    lineups_published_utc: String,
+    lineups_published_utc: Option<String>,
     ratings_snapshot_utc: String,
     source_url: String,
     source_sha256: String,
     database_sha256: String,
+    #[serde(default)]
+    exploratory: bool,
     home: Roster,
     away: Roster,
 }
@@ -67,12 +69,19 @@ impl HistoricalLineups {
             return Err(fail("invalid fixture or source/ratings provenance; no simulation allowed").into());
         }
         let kickoff = DateTime::parse_from_rfc3339(&self.kickoff_utc)?;
-        let published = DateTime::parse_from_rfc3339(&self.lineups_published_utc)?;
+        if self.exploratory && !matches!(std::env::var("OPEN_FOOTBALL_EXPLORATORY_ONLY").as_deref(), Ok("1")) {
+            return Err(fail("exploratory lineups require explicit non-blind lane").into());
+        }
+        let published = self.lineups_published_utc.as_deref().map(DateTime::parse_from_rfc3339).transpose()?;
+        if !self.exploratory && published.is_none() {
+            return Err(fail("strict lineups require observed pre-kickoff publication time").into());
+        }
         let ratings = DateTime::parse_from_rfc3339(&self.ratings_snapshot_utc)?;
-        if [kickoff, published, ratings].iter().any(|value| value.offset().local_minus_utc() != 0)
+        if [kickoff, ratings].iter().any(|value| value.offset().local_minus_utc() != 0)
+            || published.as_ref().is_some_and(|p| p.offset().local_minus_utc() != 0 || *p >= kickoff)
             || self.date != date.to_string()
             || (date - kickoff.date_naive()).num_days().abs() > 1
-            || published >= kickoff || ratings >= kickoff
+            || ratings >= kickoff
         {
             return Err(fail("historical source timestamps do not qualify for this kickoff").into());
         }
@@ -100,7 +109,7 @@ impl HistoricalLineups {
 
     pub(super) fn provenance(&self) -> Value {
         json!({
-            "mode":"historical_lineup_input",
+            "mode":if self.exploratory { "exploratory_not_blind" } else { "historical_lineup_input" },
             "fixture_id":self.fixture_id, "kickoff_utc":self.kickoff_utc,
             "lineups_published_utc":self.lineups_published_utc,
             "ratings_snapshot_utc":self.ratings_snapshot_utc,

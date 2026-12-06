@@ -1,0 +1,57 @@
+name: Open Football recent exploratory
+on:
+  push:
+    branches: [experiment/engine-baseline-20261206]
+    paths:
+      - '.github/workflows/recent-exploratory.yml'
+      - 'experiments/recent_explore.py'
+      - 'experiments/recent_inputs/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPEN_FOOTBALL_SKIP_MATCH_VIEWER: '1'
+  CARGO_PROFILE_RELEASE_LTO: 'false'
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
+concurrency:
+  group: recent-exploratory-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  simulate:
+    if: github.ref == 'refs/heads/experiment/engine-baseline-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            .dev/match/target
+          key: recent-nov02-${{ runner.os }}-${{ hashFiles('.dev/match/Cargo.lock', 'Cargo.lock', '.dev/match/Cargo.toml') }}-nolto16-v1
+          restore-keys: native-${{ runner.os }}-
+      - name: Pin pre-cutoff archive; isolate outcome files
+        run: |
+          mkdir -p recent_results
+          rm -rf experiments/match_input_results
+          curl --fail --silent --show-error --location --max-time 60 'https://raw.githubusercontent.com/ZOXEXIVO/open-football/533b49fd9fb4d08aa1a34fa25be2ebdb9d1c185c/src/database/src/data/database.db' -o src/database/src/data/database.db
+          echo 'a10a86ab7ed27a96c67c97f4518e0274cd612bfc12198224e3abd649e4f46099  src/database/src/data/database.db' | sha256sum -c
+          cp experiments/recent_inputs/{cohort,coverage}.json recent_results/
+      - name: Compile unchanged native core with the archived data
+        run: |
+          cargo +stable metadata --format-version 1 --manifest-path .dev/match/Cargo.toml > /dev/null
+          cargo +stable build --release --locked --manifest-path .dev/match/Cargo.toml --example historical_native
+      - name: Actual native runs with verified named starters, no score labels
+        run: |
+          python3 -B experiments/recent_explore.py --binary .dev/match/target/release/examples/historical_native --inputs experiments/recent_inputs --out recent_results --database src/database/src/data/database.db
+      - name: Preserve unscored exploratory simulations and acceptance gaps
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recent-exploratory-${{ github.run_attempt }}
+          path: recent_results/
+          if-no-files-found: error
+          retention-days: 30

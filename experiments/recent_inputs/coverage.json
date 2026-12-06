@@ -1,0 +1,136 @@
+{
+  "ucl-brugge-liverpool": {
+    "official_xi_with_archive_same_club": [
+      11,
+      11
+    ],
+    "bench_available": [
+      10,
+      8
+    ],
+    "bench_official": [
+      12,
+      11
+    ],
+    "strict_reason": "Five official substitutes unavailable in the archived team registrations; no historical coach or full competition configuration. Archive ratings are game ratings.",
+    "recorded_sources": {
+      "away_XI_article_UTC": "2026-11-25T18:45:00Z",
+      "away_XI_article": "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-club-brugge",
+      "official_match": "https://www.uefa.com/uefachampionsleague/match/2049638/lineups/",
+      "role_source": "https://www.fotmob.com/matches/club-brugge-vs-liverpool/2dyl8a",
+      "notes": "Home exact public release time unavailable; retrospective roster and lineup positions only, no targets' scores read by workflow."
+    }
+  },
+  "uel-besiktas-hbs": {
+    "official_xi_with_archive_same_club": [
+      10,
+      7
+    ],
+    "bench_available": [
+      8,
+      7
+    ],
+    "bench_official": [
+      12,
+      11
+    ],
+    "strict_reason": "Missing several XI players and the fixture was staged in neutral Batumi, not normal home venue."
+  },
+  "uecl-esc-copenhagen": {
+    "official_xi_with_archive_same_club": [
+      0,
+      8
+    ],
+    "bench_available": [
+      0,
+      9
+    ],
+    "bench_official": [
+      8,
+      12
+    ],
+    "strict_reason": "Inter Escaldes has no native club in the archive; original slot deliberately not replaced."
+  },
+  "pl-chelsea-liverpool": {
+    "official_xi_with_archive_same_club": [
+      11,
+      11
+    ],
+    "bench_available": [
+      7,
+      6
+    ],
+    "bench_official": [
+      9,
+      9
+    ],
+    "strict_reason": "Five official substitutes unavailable, historic coaching/fitness not imported; game ratings not separately verified as match-date ability truth.",
+    "verified_article_published_UTC": "2026-12-05T11:15:00Z"
+  },
+  "spl-stmirren-hearts": {
+    "official_xi_with_archive_same_club": [
+      0,
+      0
+    ],
+    "bench_available": [
+      0,
+      0
+    ],
+    "bench_official": [
+      9,
+      9
+    ],
+    "strict_reason": "Both clubs absent from the archive; no substitutions of other clubs."
+  },
+  "efl-boro-derby": {
+    "official_xi_with_archive_same_club": [
+      10,
+      9
+    ],
+    "bench_available": [
+      8,
+      4
+    ],
+    "bench_official": [
+      9,
+      8
+    ],
+    "strict_reason": "Three XI players missing the correct registration; current/loan/archive mismatch."
+  },
+  "dfb-bayern-hertha": {
+    "official_xi_with_archive_same_club": [
+      10,
+      10
+    ],
+    "bench_available": [
+      6,
+      6
+    ],
+    "bench_official": [
+      9,
+      9
+    ],
+    "strict_reason": "Two unmatched XI players; different official/provider formation labels; cup-rule and regulation scope not certified."
+  },
+  "j1-urawa-nagoya": {
+    "strict_reason": "Confirmed fixture, exact historical roster/adaptation evidence not yet accepted."
+  },
+  "bra-fla-chape": {
+    "strict_reason": "Archive Chapecoense Main club assigned to second tier, not the target Série A; no native league eligibility parity."
+  },
+  "unl-spain-england": {
+    "xi_name_candidates": [
+      11,
+      11
+    ],
+    "bench_name_candidates": [
+      12,
+      12
+    ],
+    "bench_official": [
+      12,
+      12
+    ],
+    "strict_reason": "Archive national attributes cannot certify actual selection; club-only adapter cannot represent national selection rules."
+  }
+}

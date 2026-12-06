@@ -1,0 +1,134 @@
+{
+  "schema": "open-football-native-lineups/v1",
+  "fixture_id": "ucl-brugge-liverpool",
+  "date": "2026-11-25",
+  "kickoff_utc": "2026-11-25T20:00:00Z",
+  "lineups_published_utc": null,
+  "ratings_snapshot_utc": "2026-11-02T20:44:06Z",
+  "source_url": "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-club-brugge",
+  "source_sha256": "a6cca207e152435f1bcc295f64a9bdc5202ab9dcb77c1e9dc2e27aaf4fda5b97",
+  "database_sha256": "a10a86ab7ed27a96c67c97f4518e0274cd612bfc12198224e3abd649e4f46099",
+  "home": {
+    "club_id": 186,
+    "starters": [
+      {
+        "id": 69000199,
+        "role": "Goalkeeper"
+      },
+      {
+        "id": 2000108398,
+        "role": "DefenderLeft"
+      },
+      {
+        "id": 18059927,
+        "role": "DefenderCenterLeft"
+      },
+      {
+        "id": 2000091517,
+        "role": "DefenderCenterRight"
+      },
+      {
+        "id": 2000091515,
+        "role": "DefenderRight"
+      },
+      {
+        "id": 2000020024,
+        "role": "DefensiveMidfielder"
+      },
+      {
+        "id": 49056376,
+        "role": "MidfielderLeft"
+      },
+      {
+        "id": 18051194,
+        "role": "MidfielderCenterLeft"
+      },
+      {
+        "id": 53146811,
+        "role": "MidfielderCenterRight"
+      },
+      {
+        "id": 2000009057,
+        "role": "MidfielderRight"
+      },
+      {
+        "id": 2000184216,
+        "role": "Striker"
+      }
+    ],
+    "bench": [
+      18083575,
+      2000254105,
+      2000402904,
+      2000260058,
+      2000006275,
+      2000048586,
+      18114980,
+      18115742,
+      2000205018,
+      2000306298
+    ],
+    "formation": "T4141"
+  },
+  "away": {
+    "club_id": 676,
+    "starters": [
+      {
+        "id": 19058734,
+        "role": "Goalkeeper"
+      },
+      {
+        "id": 2000011147,
+        "role": "DefenderLeft"
+      },
+      {
+        "id": 2000094886,
+        "role": "DefenderCenterLeft"
+      },
+      {
+        "id": 78085068,
+        "role": "DefenderCenterRight"
+      },
+      {
+        "id": 28113828,
+        "role": "DefenderRight"
+      },
+      {
+        "id": 2000261214,
+        "role": "DefensiveMidfielder"
+      },
+      {
+        "id": 16202373,
+        "role": "MidfielderCenter"
+      },
+      {
+        "id": 49056282,
+        "role": "AttackingMidfielderLeft"
+      },
+      {
+        "id": 91193048,
+        "role": "AttackingMidfielderCenter"
+      },
+      {
+        "id": 2000126470,
+        "role": "AttackingMidfielderRight"
+      },
+      {
+        "id": 93070286,
+        "role": "Striker"
+      }
+    ],
+    "bench": [
+      59138294,
+      28091347,
+      29115800,
+      37024025,
+      14157184,
+      2000108364,
+      2000399897,
+      2000191846
+    ],
+    "formation": "T4231"
+  },
+  "exploratory": true
+}

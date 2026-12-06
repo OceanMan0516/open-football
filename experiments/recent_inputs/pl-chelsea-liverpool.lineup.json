@@ -1,0 +1,129 @@
+{
+  "schema": "open-football-native-lineups/v1",
+  "fixture_id": "pl-chelsea-liverpool",
+  "date": "2026-12-05",
+  "kickoff_utc": "2026-12-05T12:30:00Z",
+  "lineups_published_utc": "2026-12-05T11:15:00Z",
+  "ratings_snapshot_utc": "2026-11-02T20:44:06Z",
+  "source_url": "https://www.chelseafc.com/en/news/article/confirmed-chelsea-line-up-vs-liverpool-dec-5",
+  "source_sha256": "efa93006fd421ec9c0f1d11db60602c85bd5686f36f8bc6d36ac80fce2ca69a9",
+  "database_sha256": "a10a86ab7ed27a96c67c97f4518e0274cd612bfc12198224e3abd649e4f46099",
+  "home": {
+    "club_id": 630,
+    "starters": [
+      {
+        "id": 14020367,
+        "role": "Goalkeeper"
+      },
+      {
+        "id": 67277695,
+        "role": "DefenderLeft"
+      },
+      {
+        "id": 28124573,
+        "role": "DefenderCenterLeft"
+      },
+      {
+        "id": 2000184611,
+        "role": "DefenderCenterRight"
+      },
+      {
+        "id": 2000136198,
+        "role": "DefenderRight"
+      },
+      {
+        "id": 86078360,
+        "role": "DefensiveMidfielder"
+      },
+      {
+        "id": 18115012,
+        "role": "MidfielderCenter"
+      },
+      {
+        "id": 28115996,
+        "role": "AttackingMidfielderLeft"
+      },
+      {
+        "id": 28120042,
+        "role": "AttackingMidfielderCenter"
+      },
+      {
+        "id": 29179717,
+        "role": "AttackingMidfielderRight"
+      },
+      {
+        "id": 28010491,
+        "role": "Striker"
+      }
+    ],
+    "bench": [
+      49056280,
+      49037900,
+      2000033291,
+      28005568,
+      2000015300,
+      2000263999,
+      37088234
+    ],
+    "formation": "T4231"
+  },
+  "away": {
+    "club_id": 676,
+    "starters": [
+      {
+        "id": 19058734,
+        "role": "Goalkeeper"
+      },
+      {
+        "id": 2000011147,
+        "role": "DefenderLeft"
+      },
+      {
+        "id": 37024025,
+        "role": "DefenderCenterLeft"
+      },
+      {
+        "id": 2000094886,
+        "role": "DefenderCenterRight"
+      },
+      {
+        "id": 78085068,
+        "role": "DefenderRight"
+      },
+      {
+        "id": 14157184,
+        "role": "DefensiveMidfielder"
+      },
+      {
+        "id": 16202373,
+        "role": "MidfielderCenter"
+      },
+      {
+        "id": 49056282,
+        "role": "AttackingMidfielderLeft"
+      },
+      {
+        "id": 91193048,
+        "role": "AttackingMidfielderCenter"
+      },
+      {
+        "id": 2000126470,
+        "role": "AttackingMidfielderRight"
+      },
+      {
+        "id": 93070286,
+        "role": "Striker"
+      }
+    ],
+    "bench": [
+      59138294,
+      29115800,
+      2000261214,
+      2000108364,
+      43161651,
+      2000399897
+    ],
+    "formation": "T4231"
+  },
+  "exploratory": true
+}

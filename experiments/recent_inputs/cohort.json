@@ -1,0 +1,17 @@
+{
+ "schema":"recent-fixed-ten/v1",
+ "archive_commit":"533b49fd9fb4d08aa1a34fa25be2ebdb9d1c185c",
+ "archive_sha256":"a10a86ab7ed27a96c67c97f4518e0274cd612bfc12198224e3abd649e4f46099",
+ "cases":[
+ ["ucl-brugge-liverpool","UEFA Champions League","2026-11-25","Club Brugge","Liverpool","https://www.uefa.com/uefachampionsleague/match/2049638/lineups/"],
+ ["uel-besiktas-hbs","UEFA Europa League","2026-11-26","Beşiktaş","Hapoel Beer-Sheva","https://www.uefa.com/newsfiles/uefacup/2027/2050143_LU.pdf"],
+ ["uecl-esc-copenhagen","UEFA Conference League","2026-11-26","Inter Escaldes","Copenhagen","https://www.uefa.com/newsfiles/uefaeuropaconferenceleague/2027/2050376_LU.pdf"],
+ ["pl-chelsea-liverpool","Big five","2026-12-05","Chelsea","Liverpool","https://www.chelseafc.com/en/news/article/confirmed-chelsea-line-up-vs-liverpool-dec-5"],
+ ["spl-stmirren-hearts","Smaller European league","2026-12-05","St Mirren","Hearts","https://www.stmirren.com/news/team-news-st-mirren-v-hearts-5th-dec"],
+ ["efl-boro-derby","Second tier","2026-12-05","Middlesbrough","Derby County","https://www.dcfc.co.uk/news/2026/12/team-news-middlesbrough-vs-derby-county-202627"],
+ ["dfb-bayern-hertha","Domestic cross-tier cup","2026-12-01","Bayern Munich","Hertha Berlin","https://fcbayern.com/en/matches/profis/dfb-pokal/2026-2027/fc-bayern-muenchen-hertha-bsc-01-12-2026/lineup"],
+ ["j1-urawa-nagoya","Asian professional","2026-12-05","Urawa Red Diamonds","Nagoya Grampus","https://www.jleague.jp/en/match/j1/2026/120503/"],
+ ["bra-fla-chape","South American professional","2026-12-02","Flamengo","Chapecoense","https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/flamengo-x-chapecoense/832261?view=escalacao"],
+ ["unl-spain-england","Senior national team","2026-11-15","Spain","England","https://rfef.es/sites/default/files/2026-11/UNL_MD6_-_Official_Line-ups_Spain_v_England.pdf?cb=5b7cb21d"]
+ ]
+}
