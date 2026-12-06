@@ -1,0 +1,41 @@
+{
+  "status": "protocol_only",
+  "matrix": [
+    [
+      "strong",
+      "strong"
+    ],
+    [
+      "strong",
+      "middle"
+    ],
+    [
+      "strong",
+      "weak"
+    ],
+    [
+      "middle",
+      "middle"
+    ],
+    [
+      "middle",
+      "weak"
+    ],
+    [
+      "weak",
+      "weak"
+    ]
+  ],
+  "pairs_per_cell": 3,
+  "runs_per_pair": 20,
+  "home_away_balanced": true,
+  "require_verified_player_attributes": true,
+  "elo_usage": "stratification only",
+  "fixtures": [],
+  "constraints": {
+    "same_engine": true,
+    "no_fixture_specific_tuning": true,
+    "no_paid_compute": true,
+    "no_main_site_access": true
+  }
+}
