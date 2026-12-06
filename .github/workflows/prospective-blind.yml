@@ -1,0 +1,57 @@
+name: Open Football prospective forecast
+on:
+  push:
+    branches: [experiment/engine-baseline-20261206]
+    paths:
+      - '.github/workflows/prospective-blind.yml'
+      - 'experiments/prospective_blind.py'
+      - 'experiments/prospective_input/**'
+permissions:
+  contents: read
+concurrency:
+  group: open-football-prospective
+  cancel-in-progress: false
+env:
+  OPEN_FOOTBALL_SKIP_MATCH_VIEWER: '1'
+  CARGO_PROFILE_RELEASE_LTO: 'false'
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            .dev/match/target
+          key: recent-nov02-${{ runner.os }}-${{ hashFiles('.dev/match/Cargo.lock', 'Cargo.lock', '.dev/match/Cargo.toml') }}-nolto16-v1
+      - name: Pin archive and isolate answers
+        run: |
+          mkdir -p prospective_results
+          rm -rf experiments/match_input_results
+          curl --fail --silent --show-error --location --max-time 60 'https://raw.githubusercontent.com/ZOXEXIVO/open-football/533b49fd9fb4d08aa1a34fa25be2ebdb9d1c185c/src/database/src/data/database.db' -o src/database/src/data/database.db
+          echo 'a10a86ab7ed27a96c67c97f4518e0274cd612bfc12198224e3abd649e4f46099  src/database/src/data/database.db' | sha256sum -c
+      - name: Build frozen native runner
+        run: |
+          cargo +stable metadata --format-version 1 --manifest-path .dev/match/Cargo.toml > /dev/null
+          cargo +stable build --release --locked --manifest-path .dev/match/Cargo.toml --example historical_native
+      - name: Run forecasts before kickoff only
+        shell: bash
+        run: |
+          extra=()
+          if [ -d experiments/prospective_input ]; then
+            extra=(--official experiments/prospective_input/lineups.json --source experiments/prospective_input/source.json)
+          fi
+          python3 -B experiments/prospective_blind.py --binary .dev/match/target/release/examples/historical_native --database src/database/src/data/database.db --out prospective_results "${extra[@]}"
+      - name: Archive dated, answer-free forecast
+        uses: actions/upload-artifact@v4
+        with:
+          name: prospective-forecast-${{ github.run_id }}-${{ github.run_attempt }}
+          path: prospective_results/
+          if-no-files-found: error
+          retention-days: 30
